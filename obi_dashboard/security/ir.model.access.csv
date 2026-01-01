@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_obi_dashboard_screen_access,obi.dashboard.screen.access,model_obi_dashboard_screen,base.group_user,1,1,1,1
+access_obi_dashboard_view_access,obi.dashboard.view.access,model_obi_dashboard_view,base.group_user,1,1,1,1
+access_obi_dashboard_view_metric_access,obi.dashboard.view.metric.access,model_obi_dashboard_view_metric,base.group_user,1,1,1,1
+access_obi_dashboard_field_access,obi.dashboard.field.access,model_obi_dashboard_field,base.group_user,1,1,1,1

@@ -1,0 +1,85 @@
+<odoo>
+    <record id="obi_dashboard_view_view_search" model="ir.ui.view">
+        <field name="name">obi.dashboard.view.search</field>
+        <field name="model">obi.dashboard.view</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Name" />
+            </search>
+        </field>
+    </record>
+
+    <record id="obi_dashboard_view_view_tree" model="ir.ui.view">
+        <field name="name">obi.dashboard.view.tree</field>
+        <field name="model">obi.dashboard.view</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="obi_dashboard_view_view_form" model="ir.ui.view">
+        <field name="name">obi.dashboard.view.form</field>
+        <field name="model">obi.dashboard.view</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label class="oe_edit_only" for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <group>
+                                <field name="screen_id" />
+                                <field name="type" />
+                                <field name="number_type" invisible="type != 'number'" required="type == 'number'"/>
+                                <field name="sum_field_id" invisible="type != 'number'" required="type == 'number'" domain="[('model_id', '=', model_id)]"/>
+                                <field name="domain"/>
+                                <field name="polling_interval_milliseconds"/>
+                            </group>
+                            <group>
+                                <field name="model_id" />
+                                <field name="domain" />
+                            </group>
+                            <group>
+                                <field name="x_field_ids" widget="many2many_tags" />
+                                <field name="y_field_ids" widget="many2many_tags" />
+                            </group>
+                            <group>
+                                <field name="sequence" groups="base.group_no_one" />
+                            </group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Metrics">
+                            <group>
+                                <field name="enable_metrics"/>
+                                <field name="metrics_average_duration" invisible="enable_metrics == False"/>
+                            </group>
+                            <field name="metric_ids">
+                                <tree>
+                                    <field name="duration_seconds"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="obi_dashboard_view_action_view_tree" model="ir.actions.act_window">
+        <field name="name">Views</field>
+        <field name="res_model">obi.dashboard.view</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Views" action="obi_dashboard_view_action_view_tree" id="obi_dashboard_view_menu"
+        parent="root_menu" sequence="20" />
+
+</odoo>
